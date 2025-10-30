@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String      @id @default(uuid())
+  walletAddress String      @unique
+  portfolios    Portfolio[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Portfolio {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+  protocol      String
+  type          String // lending, perps, LP, LSD
+  assetSymbol   String?
+  collateralUsd Float    @default(0)
+  debtUsd       Float    @default(0)
+  meta          Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model HealthFactor {
+  id              String   @id @default(uuid())
+  userId          String
+  totalCollateral Float
+  totalDebt       Float
+  globalHF        Float
+  createdAt       DateTime @default(now())
+}

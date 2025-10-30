@@ -1,0 +1,31 @@
+{
+  "name": "backend",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@drift-labs/sdk": "^2.145.0-beta.1",
+    "@marinade.finance/marinade-ts-sdk": "^5.0.17",
+    "@mrgnlabs/marginfi-client-v2": "^6.2.1",
+    "@mrgnlabs/mrgn-common": "^2.0.7",
+    "@orca-so/sdk": "^1.2.26",
+    "@orca-so/whirlpools": "^4.0.0",
+    "@orca-so/whirlpools-sdk": "^0.16.0",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "@types/bn.js": "^5.2.0",
+    "@types/express": "^5.0.5",
+    "axios": "^1.13.1",
+    "bn.js": "^5.2.1",
+    "cors": "^2.8.5",
+    "db": "*",
+    "express": "^5.1.0"
+  }
+}
